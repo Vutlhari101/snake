@@ -8,6 +8,10 @@ public class Snake extends GameObject {
 	
 	private ArrayList<Tail> tail;
 	private Head head;
+	private int lastHeadX;
+	private int lastHeadY;
+	private Status status;
+	
 	
 	public Snake(int width, int height, int x, int y, Color color) {
 		super(width, height, x, y, color);
@@ -19,6 +23,7 @@ public class Snake extends GameObject {
 		this.head.setX(x);
 		this.head.setY(y);
 		tail = new ArrayList<Tail>();
+		status = status.ALIVE;
 	}
 	
 
@@ -29,11 +34,54 @@ public class Snake extends GameObject {
 	}
 	
 	private void drawHead(GraphicsContext gc) {
-		gc.setFill(this.getColor());
+		gc.setFill(head.getColor());
 		gc.fillRect(head.getX(), head.getY(), head.getWidth(), head.getHeight());
 	}
 	
+	public void moveFoundFood(int x, int y) {
+		if(status == status.DEAD) {
+			System.err.println("You died, sorry, can't move");
+			return;
+		}
+		
+		lastHeadX = head.getX();
+		lastHeadY = head.getY();
+		
+		Tail newTail = new Tail(this.getWidth(), this.getHeight(), lastHeadX, lastHeadY, getColor());
+		tail.add(newTail);
+		
+		//actually move head now
+		head.setX(head.getX() + x);
+		head.setY(head.getY() + y);
+		if(isTailCollision(head.getX(), head.getY())) {
+			status = status.DEAD;
+		}
+	}
+	
+	public void moveNoFood(int x, int y) {
+		if(status == status.DEAD) {
+			System.err.println("You died, sorry, can't move");
+			return;
+		}
+		
+		if (!tail.isEmpty()) {
+		    Tail last = tail.remove(tail.size() - 1);
+		    last.setX(head.getX());
+		    last.setY(head.getY());
+		    tail.add(0, last);
+		}
+		
+		head.setX(head.getX() + x);
+		head.setY(head.getY() + y);
+		if(isTailCollision(head.getX(), head.getY())) {
+			status = status.DEAD;
+		}
+	}
+	
 	public void move(int x, int y) {
+		lastHeadX = head.getX();
+		lastHeadY = head.getY();
+		
 		if (!tail.isEmpty()) {
 		    Tail last = tail.remove(tail.size() - 1);
 		    last.setX(this.getX());
@@ -41,20 +89,38 @@ public class Snake extends GameObject {
 		    tail.add(0, last);
 		}
 		
-		this.setX(this.getX() + x);
-		this.setY(this.getY() + y);
-
+		head.setX(head.getX() + x);
+		head.setY(head.getY() + y);
+		
 	}
 	
 	@Override
 	public void draw(GraphicsContext gc) {
 		drawTail(gc);
 		drawHead(gc);
-		gc.strokeText("Head", getX(), getY());
 	}
 
 	public void addTail() {
 		
+	}
+
+
+	public Head getHead() {
+		return head;
+	}
+	
+	public ArrayList<Tail> getTail(){
+		return this.tail;
+	}
+	
+	private boolean isTailCollision(int x, int y) {
+		for(Tail t: this.tail) {
+			if(t.isSameLocation(x, y)) {
+				System.err.println("Tail collision!");
+				return true;
+			}
+		}
+		return false;
 	}
 	
 }

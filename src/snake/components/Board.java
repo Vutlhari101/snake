@@ -17,7 +17,7 @@ public class Board extends Canvas {
 	private int velocity = HEAD_HEIGHT; 
 	private Food food;
 	private int TILE_SIZE = 50;
-	
+	private int score = 0;
 	
 	private void clearBoard() {
 		gc.setFill(Color.BLACK);
@@ -85,12 +85,8 @@ public class Board extends Canvas {
 	
 	
 	public void moveLeft() {
-		if(validX(snake.getX() - velocity)) {
-			snake.move(-velocity, 0);
-			if(isFoodCollision()) {
-				//need to add a point + increment tail on snake
-				
-			}
+		if(validX(snake.getHead().getX() - velocity)) {
+			handleCollision(-velocity, 0);
 			refreshBoard();
 		}else {
 			System.err.println("Out of bounds");
@@ -99,11 +95,8 @@ public class Board extends Canvas {
 	}
 	
 	public void moveRight() {
-		if(validX(snake.getX() + velocity)) {
-			snake.move(velocity, 0);
-			if(isFoodCollision()) {
-				
-			}
+		if(validX(snake.getHead().getX() + velocity)) {
+			handleCollision(velocity, 0);
 			refreshBoard();
 		}else {
 			System.err.println("Out of bounds");
@@ -111,11 +104,8 @@ public class Board extends Canvas {
 	}
 	
 	public void moveUp() {
-		if(validY(snake.getY() - velocity)) {
-			snake.move(0, -velocity);
-			if(isFoodCollision()) {
-				
-			}
+		if(validY(snake.getHead().getY() - velocity)) {
+			handleCollision(0, -velocity);
 			refreshBoard();
 		}else {
 			System.err.println("Out of bounds");
@@ -127,17 +117,8 @@ public class Board extends Canvas {
 	}
 
 	public void moveDown() {
-		if(validY(snake.getY() + velocity)) {
-			snake.move(0, velocity);
-			if(isFoodCollision()) {
-				//TODO 1: make tail grow
-				
-				
-				
-				//TODO 2: redraw food elsewhere
-				
-				
-			}
+		if(validY(snake.getHead().getY() + velocity)) {
+			handleCollision(0, velocity);
 			refreshBoard();
 		}else {
 			System.err.println("Out of bounds");
@@ -145,7 +126,7 @@ public class Board extends Canvas {
 	}
 	
 	public void getCoordinates() {
-		System.out.format("x: %d\ty: %d\n", snake.getX(), snake.getY());
+		System.out.format("x: %d\ty: %d\n", snake.getHead().getX(), snake.getHead().getY());
 	}
 	
 	/**
@@ -159,24 +140,76 @@ public class Board extends Canvas {
 	}
 	
 	private boolean isFoodCollision() {
-		return snake.getLocation().equals(food.getLocation());
+		return snake.getHead().getLocation().equals(food.getLocation());
 			
 	}
 	
 	private void randomFoodLocationGenerator() {
 		int cols = (int)(this.getWidth()) / TILE_SIZE;
 		int rows = (int)(this.getHeight()) / TILE_SIZE;
+		boolean isValidSpace = false;
+		int maxHoles = cols * rows;
+		
+		int checkattempts = maxHoles * 2;
+		checkattempts -= 1; //minus head position
+		checkattempts = checkattempts - snake.getTail().size();
 		
 		Random random = new Random();
 		
 		int fx = random.nextInt(cols) * TILE_SIZE;
 		int fy = random.nextInt(rows) * TILE_SIZE;
-		while(snake.isSameLocation(fx, fy)) {
-			fx = random.nextInt(cols) * TILE_SIZE;
-			fy = random.nextInt(rows) * TILE_SIZE;
+		while(!isValidSpace && checkattempts > 0) { //have check attempt so we dont loop forever when theres no space on the board
+			checkattempts -= 1;
+			isValidSpace = true;
+			
+			if(snake.getHead().isSameLocation(fx, fy)) {
+				isValidSpace = false;
+			}
+			
+			if(isValidSpace) {
+				for(Tail t: snake.getTail()) { //check that it's not imposing on the tail
+					if(t.isSameLocation(fx, fy)) {
+						isValidSpace = false; //collision found
+						break;
+					}
+				}
+			}
+			
+			if(!isValidSpace) {
+				fx = random.nextInt(cols) * TILE_SIZE;
+				fy = random.nextInt(rows) * TILE_SIZE;
+			}
 		}
 		
 		food.setX(fx);
 		food.setY(fy);
+	}
+	
+	private void handleCollision(int x, int y) {
+		if(isFoodCollision()) {
+			System.err.println("Food Found!");
+			
+			//TODO 1: redraw food elsewhere
+			randomFoodLocationGenerator();
+			
+			//TODO 2: make tail grow
+			/**
+			 * for this, since we have already moved to the position and identified we share the same location as 
+			 * the food object, food object has already been relocated. 
+			 * We need to find a way to increase the length of th snake, at the same time, removing the last tail 
+			 * piece to show the illusion of movement... but how? do I remove the last piece of the tail?
+			 * but doing so makes the snake shorter. Does it??
+			 * if we take the last head position and put it into the tail queue, then the head moves to where
+			 * the food item was. but this keeps the snake length the same.
+			 * 
+			 * so the solution is to keep the current tail piece, and also convert the prev head position to be part of the tail.
+			 * so we only need to remove the last piece of the tail when we dont find a food trail.
+			 */
+			
+			snake.moveFoundFood(x, y);
+			score++;
+		}else {
+			snake.moveNoFood(x, y);
+		}
 	}
 }

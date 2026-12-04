@@ -12,8 +12,10 @@ public class Head extends GameObject {
 
 	@Override
 	public void draw(GraphicsContext gc) {
+		gc.setFill(this.getColor());
 		gc.fillRect(getX(), getY(), getWidth(), getHeight());
-		gc.fillText("root", getX(), getY());
+		gc.setFill(Color.BLUE);
+		gc.strokeText("Head", getX(), getY());
 	}
 
 }
