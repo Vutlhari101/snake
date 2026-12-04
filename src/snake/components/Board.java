@@ -137,6 +137,7 @@ public class Board extends Canvas {
 		drawGrid();
 		snake.draw(gc);
 		food.draw(gc);
+		drawScore();
 	}
 	
 	private boolean isFoodCollision() {
@@ -211,5 +212,10 @@ public class Board extends Canvas {
 		}else {
 			snake.moveNoFood(x, y);
 		}
+	}
+	
+	private void drawScore() {
+		gc.setStroke(Color.PURPLE);
+		gc.strokeText(new String("Score: " + this.score), 20, 20);
 	}
 }

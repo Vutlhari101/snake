@@ -14,8 +14,8 @@ public class Head extends GameObject {
 	public void draw(GraphicsContext gc) {
 		gc.setFill(this.getColor());
 		gc.fillRect(getX(), getY(), getWidth(), getHeight());
-		gc.setFill(Color.BLUE);
-		gc.strokeText("Head", getX(), getY());
+		gc.setFill(Color.WHITE);
+	    gc.fillText("@", getX() + 20, getY() + 30);
 	}
 
 }

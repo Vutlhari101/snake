@@ -34,8 +34,9 @@ public class Snake extends GameObject {
 	}
 	
 	private void drawHead(GraphicsContext gc) {
-		gc.setFill(head.getColor());
-		gc.fillRect(head.getX(), head.getY(), head.getWidth(), head.getHeight());
+		//gc.setFill(head.getColor());
+		//gc.fillRect(head.getX(), head.getY(), head.getWidth(), head.getHeight());
+		head.draw(gc);
 	}
 	
 	public void moveFoundFood(int x, int y) {
@@ -47,8 +48,7 @@ public class Snake extends GameObject {
 		lastHeadX = head.getX();
 		lastHeadY = head.getY();
 		
-		Tail newTail = new Tail(this.getWidth(), this.getHeight(), lastHeadX, lastHeadY, getColor());
-		tail.add(newTail);
+		addTail();
 		
 		//actually move head now
 		head.setX(head.getX() + x);
@@ -101,7 +101,8 @@ public class Snake extends GameObject {
 	}
 
 	public void addTail() {
-		
+		Tail newTail = new Tail(this.getWidth(), this.getHeight(), lastHeadX, lastHeadY, getColor());
+		tail.add(newTail);
 	}
 
 
