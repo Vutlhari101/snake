@@ -75,6 +75,10 @@ public class Snake extends GameObject {
 		head.setY(head.getY() + y);
 		if(isTailCollision(head.getX(), head.getY())) {
 			status = status.DEAD;
+			head.setColour(Color.RED);
+			for(Tail t: tail) {
+				t.setColour(Color.RED);
+			}
 		}
 	}
 	
