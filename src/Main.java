@@ -1,4 +1,5 @@
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -7,13 +8,14 @@ import snake.components.Board;
 
 public class Main extends Application {
 
+	private Board board;
 	public static void main(String[] args) {
 		launch(args);
 	}
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
-		Board board = new Board(600, 600);
+		board = new Board(600, 600);
 		VBox root = new VBox(board);
 		Scene scene = new Scene(root);
 		scene.setOnKeyPressed(e -> {
@@ -40,6 +42,22 @@ public class Main extends Application {
 				System.out.println("Right");
 				board.moveRight();
 				board.getCoordinates();
+				break;
+			}
+			case R:{
+				if(!board.isActive()) {
+					System.out.println("Restart");
+					board = new Board(600, 600);
+					root.getChildren().set(0, board);
+				}else {
+					System.err.println("Cant, you're mid game");
+				}
+				
+				break;
+			}
+			case Q:{
+				System.out.println("Exit Success");
+				Platform.exit();
 				break;
 			}
 			default: {

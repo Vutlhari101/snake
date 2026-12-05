@@ -37,7 +37,7 @@ public class Board extends Canvas {
 		 clearBoard();
 		 
 		 //create grid
-		 drawGrid();
+		// drawGrid();
 		 
 		//initialize head position
 		Random random = new Random();
@@ -135,7 +135,7 @@ public class Board extends Canvas {
 	 */
 	private void refreshBoard() {
 		clearBoard();
-		drawGrid();
+		//drawGrid();
 		snake.draw(gc);
 		food.draw(gc);
 		drawScore();
@@ -227,12 +227,17 @@ public class Board extends Canvas {
 			gc.setStroke(Color.WHITE);
 			Font resetVal = gc.getFont();
 			gc.setFont(Font.font(35));
-			gc.strokeText(new String("You DIED ;[\nScore: " + this.score), 20, 40);
+			gc.strokeText(new String("You DIED ;[\nScore: " + this.score +
+					"\nR - Restart\nQ - Exit Game"), 20, 40);
 			gc.setFont(resetVal);
 		}
 	}
 	
 	public int getScore() {
 		return this.score;
+	}
+	
+	public boolean isActive() {
+		return snake.isAlive();
 	}
 }

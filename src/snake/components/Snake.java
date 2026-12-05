@@ -112,7 +112,7 @@ public class Snake extends GameObject {
 	}
 
 	public void addTail() {
-		Tail newTail = new Tail(this.getWidth(), this.getHeight(), lastHeadX, lastHeadY, Color.LIGHTGREEN);
+		Tail newTail = new Tail(this.getWidth(), this.getHeight() - 10, lastHeadX, lastHeadY, Color.LIGHTGREEN);
 		tail.add(newTail);
 	}
 
