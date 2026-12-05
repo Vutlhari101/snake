@@ -5,6 +5,7 @@ import java.util.Random;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
 public class Board extends Canvas {
 	private GraphicsContext gc = this.getGraphicsContext2D();
@@ -51,7 +52,7 @@ public class Board extends Canvas {
 		
 		
 		
-		snake = new Snake(HEAD_WIDTH, HEAD_HEIGHT, x, y, Color.BLUE);
+		snake = new Snake(HEAD_WIDTH, HEAD_HEIGHT, x, y, Color.DARKGREEN);
 		
 		int fx = random.nextInt(cols) * TILE_SIZE;
 		int fy = random.nextInt(rows) * TILE_SIZE;
@@ -215,7 +216,23 @@ public class Board extends Canvas {
 	}
 	
 	private void drawScore() {
-		gc.setStroke(Color.PURPLE);
-		gc.strokeText(new String("Score: " + this.score), 20, 20);
+		
+		if(snake.isAlive()) {
+			gc.setStroke(Color.WHITE);
+			Font resetVal = gc.getFont();
+			gc.setFont(Font.font(35));
+			gc.strokeText(new String("Score: " + this.score), 20, 40);
+			gc.setFont(resetVal);
+		}else {
+			gc.setStroke(Color.WHITE);
+			Font resetVal = gc.getFont();
+			gc.setFont(Font.font(35));
+			gc.strokeText(new String("You DIED ;[\nScore: " + this.score), 20, 40);
+			gc.setFont(resetVal);
+		}
+	}
+	
+	public int getScore() {
+		return this.score;
 	}
 }

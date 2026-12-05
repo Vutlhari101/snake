@@ -13,10 +13,11 @@ public class Tail extends GameObject {
 
 	@Override
 	public void draw(GraphicsContext gc) {
-		gc.setFill(Color.YELLOW);
+		gc.setFill(this.getColor());
 		gc.fillRect(getX(), getY(), getWidth(), getHeight());
-		gc.setFill(Color.BLACK);
-	    gc.fillText(new String(getSeq() + ""), getX() + 20, getY() + 30);
+		//gc.setFill(Color.BLACK);
+	   // gc.fillText(new String(getSeq() + ""), getX() + 20, getY() + 30);
+	    System.out.println(getSeq() + "=" + this.getLocation());
 	}
 	
 	public int getSeq() {

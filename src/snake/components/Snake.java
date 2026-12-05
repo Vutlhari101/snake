@@ -48,6 +48,13 @@ public class Snake extends GameObject {
 		lastHeadX = head.getX();
 		lastHeadY = head.getY();
 		
+		if (!tail.isEmpty()) {
+		    Tail last = tail.remove(tail.size() - 1);
+		    last.setX(head.getX());
+		    last.setY(head.getY());
+		    tail.add(0, last);
+		}
+		
 		addTail();
 		
 		//actually move head now
@@ -105,7 +112,7 @@ public class Snake extends GameObject {
 	}
 
 	public void addTail() {
-		Tail newTail = new Tail(this.getWidth(), this.getHeight(), lastHeadX, lastHeadY, getColor());
+		Tail newTail = new Tail(this.getWidth(), this.getHeight(), lastHeadX, lastHeadY, Color.LIGHTGREEN);
 		tail.add(newTail);
 	}
 
@@ -128,4 +135,11 @@ public class Snake extends GameObject {
 		return false;
 	}
 	
+	public Status getStatus() {
+		return this.status;
+	}
+	
+	public boolean isAlive() {
+		return this.status == Status.ALIVE;
+	}
 }
